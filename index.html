@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07060b" />
+
+    <title>Happy New Year 2027 — Golden Gala Metaverse</title>
+    <meta
+      name="description"
+      content="Step inside an interactive 3D Golden Gala Metaverse celebrating 2027. Explore floating lanterns, launch golden fireworks, and share your own personalized WhatsApp greeting."
+    />
+
+    <!--
+      IMPORTANT FOR WHATSAPP RICH PREVIEWS:
+      After deploying to Vercel / Netlify / GitHub Pages, replace
+      https://your-domain.example/ with your live HTTPS URL so WhatsApp
+      displays the preview card image properly.
+    -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="2027 Golden Gala Metaverse" />
+    <meta property="og:title" content="Happy New Year 2027 — Enter the Golden Gala" />
+    <meta
+      property="og:description"
+      content="You're invited to an interactive 3D New Year 2027 metaverse. Tap to explore the golden pavilion, lanterns, and fireworks, then send your own personalized wish!"
+    />
+    <meta property="og:url" content="https://kkraj18.github.io/new-year-2027-metaverse/" />
+    <meta property="og:image" content="https://kkraj18.github.io/new-year-2027-metaverse/og-preview.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1376" />
+    <meta property="og:image:height" content="768" />
+    <meta property="og:image:alt" content="Sculpted golden 2027 monument inside a night gala metaverse with floating sky lanterns and fireworks" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Happy New Year 2027 — Enter the Golden Gala" />
+    <meta
+      name="twitter:description"
+      content="Explore an interactive 3D Golden Gala Metaverse for New Year 2027 and share your personalized message on WhatsApp."
+    />
+    <meta name="twitter:image" content="https://kkraj18.github.io/new-year-2027-metaverse/og-preview.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="scene-container" aria-label="Interactive 3D Golden Gala 2027 Metaverse"></div>
+
+    <!-- Graceful fallback if WebGL is unavailable -->
+    <div id="webgl-fallback" class="fallback hidden" role="alert">
+      <div class="fallback-card">
+        <p class="eyebrow">Golden Gala Metaverse</p>
+        <h1>Happy New Year 2027</h1>
+        <p id="fallback-message">
+          Your device could not start the 3D scene, but your personalized 2027 wish is right here.
+        </p>
+        <p class="fallback-from" id="fallback-from"></p>
+        <button type="button" class="btn-gold" id="fallback-share-btn">
+          Share on WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- Cinematic Entry Invitation Overlay -->
+    <section id="entry-overlay" class="entry-overlay" aria-label="2027 Gala Invitation">
+      <div class="entry-card">
+        <div class="ornament" aria-hidden="true">
+          <span class="ornament-line"></span>
+          <span class="ornament-diamond">✦</span>
+          <span class="ornament-line"></span>
+        </div>
+        <p class="eyebrow" id="entry-eyebrow">A Private 2027 Gala Invitation</p>
+        <h1 class="entry-title">
+          <span class="entry-year">2027</span>
+          <span class="entry-sub">Happy New Year</span>
+        </h1>
+        <p class="entry-recipient" id="entry-recipient">Dear Friend,</p>
+        <p class="entry-message" id="entry-message">
+          Wishing you a radiant year filled with wonder, bold beginnings, and unforgettable moments under golden skies.
+        </p>
+        <p class="entry-sender" id="entry-sender">With warm wishes</p>
+
+        <label class="entry-avatar-field">
+          <span>Your avatar name</span>
+          <input
+            id="entry-avatar-name"
+            type="text"
+            maxlength="22"
+            placeholder="Guest"
+            autocomplete="off"
+          />
+        </label>
+
+        <div class="entry-actions entry-actions-stack">
+          <button type="button" id="entry-customize-btn" class="btn-outline btn-avatar-entry">
+            <span>Customize Avatar (Photo · Style · Outfit)</span>
+          </button>
+          <button type="button" id="enter-btn" class="btn-gold btn-lg">
+            <span>Enter as Avatar</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive HUD (shown after entering) -->
+    <div id="hud" class="hud hidden">
+      <!-- Top Minimal Bar -->
+      <header class="hud-top">
+        <div class="hud-top-left">
+          <div class="brand-pill">
+            <span class="brand-spark" aria-hidden="true">✦</span>
+            <span class="brand-text">2027 Gala</span>
+          </div>
+          <button type="button" class="avatar-pill" id="avatar-pill" title="Customize your avatar (photo, style, outfit)">
+            <img id="avatar-pill-photo" class="avatar-pill-photo hidden" alt="" />
+            <span class="avatar-dot" id="avatar-pill-dot" aria-hidden="true"></span>
+            <span id="avatar-pill-name">Guest</span>
+          </button>
+        </div>
+
+        <div class="hud-top-actions">
+          <button
+            type="button"
+            id="toggle-audio-btn"
+            class="icon-pill active"
+            aria-label="Toggle background music"
+            aria-pressed="true"
+            title="Background music"
+          >
+            <svg id="audio-icon-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke-linejoin="round" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.5a9.2 9.2 0 0 1 0 13" stroke-linecap="round" />
+            </svg>
+            <svg id="audio-icon-off" class="hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M11 5 6 9H3v6h3l5 4V5Z" stroke-linejoin="round" />
+              <path d="m16 9 5 6M21 9l-5 6" stroke-linecap="round" />
+            </svg>
+            <span class="btn-label" id="audio-label">Music</span>
+          </button>
+
+          <button
+            type="button"
+            id="toggle-message-btn"
+            class="icon-pill"
+            aria-label="Toggle greeting message card"
+            title="Show greeting card"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2.5" />
+              <path d="m3.5 7 8.5 6 8.5-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="btn-label">Message</span>
+          </button>
+
+          <button
+            type="button"
+            id="toggle-mode-btn"
+            class="icon-pill active"
+            aria-label="Switch between Walk mode and Overview Orbit mode"
+            aria-pressed="true"
+            title="Camera mode"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="7" r="3" />
+              <path d="M7 20v-4a5 5 0 0 1 10 0v4" stroke-linecap="round" />
+            </svg>
+            <span class="btn-label" id="mode-label">Walk</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="controls-hint" id="controls-hint">
+        WASD / Arrows / Tap floor to walk · Walk near glowing wishes · Space to celebrate
+      </div>
+
+      <!-- Floating Wish Wall Inspector (shown when near or tapping a wish plaque) -->
+      <aside id="wish-inspector" class="wish-inspector hidden" aria-live="polite">
+        <button type="button" id="close-wish-inspector-btn" class="card-close" aria-label="Close wish card">
+          ×
+        </button>
+        <p class="eyebrow wish-badge" id="wish-inspector-badge">✦ 2027 Wish Wall</p>
+        <p class="wish-inspector-body" id="wish-inspector-body"></p>
+        <p class="wish-inspector-author" id="wish-inspector-author"></p>
+      </aside>
+
+      <!-- Floating Personalized Greeting Card -->
+      <aside id="message-card" class="message-card collapsed" aria-live="polite">
+        <button type="button" id="close-message-btn" class="card-close" aria-label="Hide greeting card">
+          ×
+        </button>
+        <p class="card-to" id="card-to">Dear Friend,</p>
+        <p class="card-body" id="card-body">
+          Wishing you a radiant year filled with wonder, bold beginnings, and unforgettable moments under golden skies.
+        </p>
+        <p class="card-from" id="card-from">— With warm wishes</p>
+        <p class="card-hint">Drag to look around · Tap a glowing wish or sky</p>
+      </aside>
+
+      <!-- Virtual Joystick for Walk Mode (mobile & mouse drag) -->
+      <div id="joystick-zone" class="joystick-zone" aria-label="Walk joystick control">
+        <div class="joystick-base" id="joystick-base">
+          <div class="joystick-knob" id="joystick-knob"></div>
+        </div>
+        <span class="joystick-label">Move</span>
+      </div>
+
+      <!-- Bottom Floating Action Dock -->
+      <nav class="hud-dock" aria-label="Metaverse actions">
+        <button type="button" id="fireworks-btn" class="dock-btn" title="Launch golden fireworks">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" stroke-linecap="round" />
+            <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Fireworks</span>
+        </button>
+
+        <button type="button" id="open-wish-btn" class="dock-btn" title="Pin a glowing wish to the 3D Wish Wall">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M8 6h8l2 5-2 6H8l-2-6 2-5Z" stroke-linejoin="round" />
+            <path d="M9 6c0-1.5 1.3-2.5 3-2.5s3 1 3 2.5M12 17v3" stroke-linecap="round" />
+          </svg>
+          <span>Pin Wish</span>
+        </button>
+
+        <button type="button" id="open-share-btn" class="dock-btn dock-btn-primary">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.05L2.2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.03.8.81-2.95-.2-.31a8.2 8.2 0 1 1 6.9 3.78Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.73 6.73 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.13.16 1.73 2.64 4.2 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.2-.57.2-1.06.14-1.16-.06-.11-.22-.17-.47-.29Z" />
+          </svg>
+          <span>Share</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- WhatsApp Personalization & Share Drawer -->
+    <div id="share-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+    <section
+      id="share-drawer"
+      class="share-drawer hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-drawer-title"
+    >
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <header class="drawer-header">
+        <div>
+          <p class="eyebrow">WhatsApp Link Creator</p>
+          <h2 id="share-drawer-title">Personalize Your 2027 Gala</h2>
+        </div>
+        <button type="button" id="close-share-btn" class="card-close drawer-close" aria-label="Close share creator">
+          ×
+        </button>
+      </header>
+
+      <form id="share-form" class="share-form" novalidate>
+        <div class="form-row">
+          <label class="field">
+            <span>To (recipient)</span>
+            <input
+              id="input-to"
+              name="to"
+              type="text"
+              maxlength="40"
+              placeholder="e.g. Priya, Family, Team"
+              autocomplete="off"
+            />
+          </label>
+          <label class="field">
+            <span>From (your name)</span>
+            <input
+              id="input-from"
+              name="from"
+              type="text"
+              maxlength="40"
+              placeholder="e.g. Alex"
+              autocomplete="off"
+            />
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="label-with-count">
+            <span>Your 2027 wish</span>
+            <small id="msg-count">0 / 220</small>
+          </span>
+          <textarea
+            id="input-msg"
+            name="msg"
+            rows="3"
+            maxlength="220"
+            placeholder="Write a heartfelt New Year 2027 message..."
+          ></textarea>
+        </label>
+
+        <div class="preview-box" aria-label="WhatsApp message preview">
+          <p class="preview-label">WhatsApp message preview</p>
+          <p id="whatsapp-text-preview" class="preview-text"></p>
+        </div>
+
+        <div class="link-row">
+          <input
+            id="generated-link"
+            type="text"
+            readonly
+            aria-label="Generated personalized link"
+          />
+          <button type="button" id="copy-link-btn" class="btn-outline">Copy</button>
+        </div>
+
+        <div class="drawer-actions">
+          <button type="button" id="preview-here-btn" class="btn-outline">
+            Preview Here
+          </button>
+          <a
+            id="whatsapp-share-link"
+            class="btn-whatsapp"
+            href="https://wa.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true">
+              <path d="M12.04 2a9.9 9.9 0 0 0-8.44 15.05L2.2 22l5.1-1.34A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.03.8.81-2.95-.2-.31a8.2 8.2 0 1 1 6.9 3.78Zm4.5-6.13c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.78.97-.14.16-.29.18-.53.06a6.73 6.73 0 0 1-3.32-2.9c-.25-.43.25-.4.71-1.33.08-.16.04-.3-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.53.13.16 1.73 2.64 4.2 3.7.59.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.46-.6 1.66-1.17.2-.57.2-1.06.14-1.16-.06-.11-.22-.17-.47-.29Z" />
+            </svg>
+            <span>Send on WhatsApp</span>
+          </a>
+        </div>
+
+        <button type="button" id="native-share-btn" class="btn-subtle hidden">
+          More sharing options (Status, SMS, Apps)
+        </button>
+
+        <p class="drawer-note">
+          Anyone who opens your link can view your wish in 3D and create their own version to pass along.
+        </p>
+      </form>
+    </section>
+
+    <!-- Pin a Wish Modal (Wish Wall Composer) -->
+    <div id="wish-backdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+    <section
+      id="wish-modal"
+      class="share-drawer wish-modal hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="wish-modal-title"
+    >
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <header class="drawer-header">
+        <div>
+          <p class="eyebrow">3D Wish Wall</p>
+          <h2 id="wish-modal-title">Pin a Glowing 2027 Wish</h2>
+        </div>
+        <button type="button" id="close-wish-btn" class="card-close drawer-close" aria-label="Close wish composer">
+          ×
+        </button>
+      </header>
+
+      <form id="wish-form" class="share-form" novalidate>
+        <label class="field">
+          <span>Your name</span>
+          <input
+            id="wish-author-input"
+            type="text"
+            maxlength="28"
+            placeholder="e.g. Priya"
+            autocomplete="off"
+          />
+        </label>
+
+        <label class="field">
+          <span class="label-with-count">
+            <span>Your wish for the pavilion</span>
+            <small id="wish-char-count">0 / 180</small>
+          </span>
+          <textarea
+            id="wish-text-input"
+            rows="3"
+            maxlength="180"
+            placeholder="Leave a wish that glows inside the 3D Golden Gala..."
+            required
+          ></textarea>
+        </label>
+
+        <button type="submit" class="btn-gold btn-lg" style="width: 100%;">
+          Pin Wish & Release Lantern
+        </button>
+
+        <p class="drawer-note">
+          Your pinned wish appears immediately as a floating 3D plaque on the pavilion and stays saved on this device.
+        </p>
+      </form>
+    </section>
+
+    <!-- Avatar Studio (3-column: Live 3D Avatar Left | Message Box Center | Customize Options Right) -->
+    <div id="avatar-backdrop" class="drawer-backdrop avatar-backdrop hidden" aria-hidden="true"></div>
+    <aside
+      id="avatar-message-box"
+      class="avatar-message-box hidden"
+      aria-label="Personalized 2027 Message"
+    >
+      <div class="ornament studio-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-diamond">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+      <p class="eyebrow">Happy New Year 2027</p>
+      <p class="studio-msg-to" id="studio-msg-to">Dear Friend,</p>
+      <p class="studio-msg-body" id="studio-msg-body">
+        Wishing you a radiant year filled with wonder, bold beginnings, and unforgettable moments under golden skies.
+      </p>
+      <p class="studio-msg-from" id="studio-msg-from">— With warm wishes</p>
+    </aside>
+    <section
+      id="avatar-modal"
+      class="avatar-studio hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="avatar-modal-title"
+    >
+      <div class="drawer-handle" aria-hidden="true"></div>
+      <header class="drawer-header">
+        <div>
+          <p class="eyebrow">Avatar Studio</p>
+          <h2 id="avatar-modal-title">Customize Your Character</h2>
+        </div>
+        <button type="button" id="close-avatar-btn" class="card-close drawer-close" aria-label="Close avatar studio">
+          ×
+        </button>
+      </header>
+
+      <div class="studio-body">
+        <!-- Photo Portrait Row -->
+        <div class="photo-row">
+          <div class="photo-preview" id="studio-photo-preview">
+            <img id="studio-photo-img" class="hidden" alt="Your avatar photo preview" />
+            <span id="studio-photo-initial">G</span>
+          </div>
+          <div class="photo-controls">
+            <p class="studio-label">Face Photo Medallion</p>
+            <div class="photo-btns">
+              <label class="btn-outline btn-sm" for="avatar-photo-input">
+                Upload Photo
+              </label>
+              <input id="avatar-photo-input" type="file" accept="image/*" class="sr-only" />
+              <button type="button" id="remove-photo-btn" class="btn-subtle btn-remove hidden">
+                Remove
+              </button>
+            </div>
+            <p class="studio-hint">Cropped locally on your device — never uploaded.</p>
+          </div>
+        </div>
+
+        <!-- Avatar Name -->
+        <label class="field">
+          <span>Display name</span>
+          <input
+            id="studio-name-input"
+            type="text"
+            maxlength="22"
+            placeholder="Guest"
+            autocomplete="off"
+          />
+        </label>
+
+        <!-- Style Segmented Pills (Classic / Female / Male) -->
+        <div class="studio-group">
+          <p class="studio-label">Character Style</p>
+          <div class="segmented-row" id="studio-style-options" role="radiogroup" aria-label="Character style"></div>
+        </div>
+
+        <!-- Outfit Colors -->
+        <div class="studio-group">
+          <p class="studio-label">Gala Outfit Color</p>
+          <div class="swatch-row" id="studio-outfit-options" role="radiogroup" aria-label="Gala outfit color"></div>
+        </div>
+
+        <!-- Skin Tone -->
+        <div class="studio-group">
+          <p class="studio-label">Skin Tone</p>
+          <div class="swatch-row" id="studio-skin-options" role="radiogroup" aria-label="Skin tone"></div>
+        </div>
+
+        <!-- Head Accessory -->
+        <div class="studio-group">
+          <p class="studio-label">Head Accessory</p>
+          <div class="segmented-row" id="studio-accessory-options" role="radiogroup" aria-label="Head accessory"></div>
+        </div>
+
+        <button type="button" id="save-avatar-btn" class="btn-gold btn-lg" style="width: 100%; margin-top: 4px;">
+          Done · Save Character
+        </button>
+      </div>
+    </section>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
